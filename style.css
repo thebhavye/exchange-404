@@ -37,7 +37,7 @@ h1,h2{font-family:var(--serif);font-weight:normal;color:var(--paper);line-height
 h1{font-size:clamp(1.8rem,5vw,3rem);margin:.2rem 0 .5rem}
 .eyebrow{color:var(--red);letter-spacing:.2em;font-size:.75rem;text-transform:uppercase}
 .lede{color:var(--muted);max-width:60ch}
-.status{display:inline-block;background:var(--red);color:#fff;padding:.1rem .45rem;border-radius:3px;font-size:.8rem;font-weight:bold}
+.status{display:inline-block;background:#b02a14;color:#fff;padding:.1rem .45rem;border-radius:3px;font-size:.8rem;font-weight:bold}
 
 /* ---------- Plain-language escape (always visible, no JS needed) ---------- */
 .escape{
@@ -265,3 +265,16 @@ footer{margin:2rem 0 1rem;color:var(--muted);font-size:.75rem;border-top:1px das
 .escape a:focus-visible,.escape button:focus-visible,.escape input:focus-visible{outline-color:#1d6b2a}
 @media (min-width:900px){ .escape{display:grid;grid-template-columns:minmax(0,1.4fr) auto;column-gap:1.5rem;row-gap:.6rem}
   .escape > p{grid-column:1} .esc-actions{grid-column:2;grid-row:1;align-self:center} .esc-links,.esc-search{grid-column:1/-1} }
+
+/* ---------- Corkboard ---------- */
+.cork{margin-top:1.2rem;background:#a87a4f radial-gradient(#8f633c 1px,transparent 1.5px) 0 0/9px 9px;border:8px solid #5a3a1f;border-radius:6px;padding:1rem;color:#1b1004}
+.cork h2{color:#1b1004;margin:0 0 .3rem;font-size:1.4rem}
+.cork-sub{margin:0 0 .8rem;font-size:.82rem;background:#f6ecd4;display:inline-block;padding:.25rem .5rem;border-radius:2px}
+.notes{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.9rem}
+.notes li{background:var(--c);transform:rotate(var(--r));padding:.9rem .8rem .6rem;box-shadow:2px 4px 6px #0006;position:relative;font-size:.85rem}
+.notes li::before{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#c0392b;box-shadow:0 2px 2px #0007}
+.notes li p{margin:0 0 .4rem;font-family:var(--serif);font-size:.95rem}
+.notes li span{font-size:.72rem;color:#4a3420}
+.cork-form{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:1rem;background:#f6ecd4;padding:.6rem;border-radius:3px;font-size:.85rem}
+.cork-form input{flex:1 1 14rem;min-width:0;font-family:var(--mono);padding:.5rem;border:1px solid #8f633c;background:#fffaf0;color:#1b1004}
+@media (prefers-reduced-motion:reduce){ .notes li{transform:none} }

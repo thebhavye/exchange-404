@@ -27,7 +27,7 @@ A plain-language "This page doesn't exist" box with a **Take me home** link sits
 - **Hold music:** "Put me on hold" plays an original tune made in the browser, with Margery's hold announcements.
 - **An impatient operator:** sit idle and Margery starts filing her nails. Click her name tag for one-liners.
 - **Surprises on the third visit:** Margery greets you by time of day and remembers how often you've been lost (visits 2, 3+ and 9+ each get new lines).
-- **Guestbook of the lost (local):** the drawer lists the lost numbers *you* rang from this browser. They are stored in localStorage only, and there's a button to clear them.
+- **Guestbook of the lost:** a corkboard where you pin a note for the next lost caller (stored on this device, with a basic kindness filter). The secret drawer also lists the lost numbers you rang.
 - **Works offline:** a service worker (`sw.js`) caches the site. It always tries the network first, so the live 404 status is never masked. With no connection, known pages come from the cache and any unknown address shows the switchboard.
 - **Lost in three languages:** English, हिन्दी and Español. The choice is remembered.
 

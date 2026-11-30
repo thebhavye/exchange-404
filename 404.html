@@ -66,7 +66,7 @@
     </section>
 
     <details class="quests" id="quests" open>
-      <summary>🗺️ Things to find on this broken page · <b id="q-count">0/10</b></summary>
+      <summary>🗺️ Things to find on this broken page · <b id="q-count">0/11</b></summary>
       <ul id="q-list"></ul>
     </details>
 
@@ -153,6 +153,17 @@
         <p id="crossed-text"></p>
       </div>
       <section class="secret" id="secret" hidden aria-labelledby="secret-h"></section>
+
+      <section class="cork" aria-labelledby="cork-h">
+        <h2 id="cork-h">📌 The corkboard of the lost</h2>
+        <p class="cork-sub">Lost callers pin notes here for whoever gets lost next. Leave one. (Notes stay on this device, so the next person lost on this computer will find yours.)</p>
+        <ul class="notes" id="notes"></ul>
+        <form class="cork-form" id="cork-form" autocomplete="off">
+          <label for="note">Your note for the next lost soul:</label>
+          <input id="note" maxlength="120" placeholder="e.g. The About page is lovely this time of year.">
+          <button class="btn primary" type="submit">📌 Pin it</button>
+        </form>
+      </section>
     </section>
   </main>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
