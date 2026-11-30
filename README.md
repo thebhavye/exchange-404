@@ -36,7 +36,7 @@ A plain-language "This page doesn't exist" box with a **Take me home** link sits
 - **Screen readers:** Margery's full sentence is announced once through a hidden live region, so the typewriter effect isn't read letter by letter. The page language changes with the language picker.
 - **Reduced motion:** `prefers-reduced-motion` turns off the lamp blinking, the typewriter text and the cord animation.
 - **Small screens:** at 360px the board becomes a single column and the cords are hidden (the lamps still show the connection).
-- **Speed:** no frameworks, fonts, images or third-party requests. The whole site is under 30 KB.
+- **Speed:** no frameworks, fonts, images or third-party requests. The 404 page plus its CSS and JS is about 75 KB uncompressed, with no images.
 
 ## Stack and 404 routing
 This is a plain static site: HTML, CSS and vanilla JS, with no build step.
