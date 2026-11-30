@@ -253,3 +253,15 @@ footer{margin:2rem 0 1rem;color:var(--muted);font-size:.75rem;border-top:1px das
 .board{transition:transform .9s cubic-bezier(.5,-.3,.4,1.3)}
 .board.aus{transform:rotate(180deg)}
 @media (prefers-reduced-motion:reduce){ .toast{transition:none} }
+
+/* ---------- Escape box extras ---------- */
+.escape{flex-direction:column;align-items:stretch}
+.esc-actions{display:flex;flex-wrap:wrap;gap:.5rem}
+.escape .btn:not(.primary){background:#fff8e6;color:var(--ink);border-color:#b8a070}
+.esc-links{font-size:.85rem}
+.esc-links span{color:#5a4020}
+.esc-search{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;font-size:.85rem}
+.esc-search input{flex:1 1 12rem;min-width:0;max-width:22rem;font-family:var(--mono);padding:.45rem .5rem;border:1px solid #b8a070;background:#fffaf0;color:var(--ink)}
+.escape a:focus-visible,.escape button:focus-visible,.escape input:focus-visible{outline-color:#1d6b2a}
+@media (min-width:900px){ .escape{display:grid;grid-template-columns:minmax(0,1.4fr) auto;column-gap:1.5rem;row-gap:.6rem}
+  .escape > p{grid-column:1} .esc-actions{grid-column:2;grid-row:1;align-self:center} .esc-links,.esc-search{grid-column:1/-1} }

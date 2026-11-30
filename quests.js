@@ -53,6 +53,28 @@
   watch($("#op-text"), () => { if (/breathing|nails|novel|respirando|सांस/i.test($("#op-text").textContent)) unlock("idle"); });
   new MutationObserver(() => { if (/breathing|file my nails/i.test($("#op-text").textContent)) unlock("idle"); }).observe($("#op-text"), { childList: true, characterData: true, subtree: true });
 
+  // ---- Helpful escapes: Back (only if there is history) + site search ----
+  const back = $("#go-back");
+  const cameFromHere = document.referrer && new URL(document.referrer).origin === location.origin;
+  if (history.length > 1 || cameFromHere) { back.hidden = false; back.addEventListener("click", () => history.back()); }
+  $("#esc-search").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const v = $("#q").value.trim().toLowerCase();
+    const hit = EX.LINES.find((l) => l.keys.some((k) => v.includes(k) || (k.length > 3 && k.includes(v) && v.length > 2)));
+    if (hit) { EX.answer(); EX.connect(hit); document.querySelector("#go").scrollIntoView({ block: "center" }); }
+    else EX.say("Nothing on this exchange matches “" + v + "”, dear. Our lines are Home, About, Directory and the Operator's log.");
+  });
+
+  // ---- The tab misses you ----
+  const realTitle = document.title;
+  const AWAY = ["📞 Margery is still holding…", "📞 Hello? Caller?", "📞 Your call is important to us", "🦘 G'day from line 61"];
+  let ai = 0, awayT = null;
+  document.addEventListener("visibilitychange", () => {
+    clearInterval(awayT);
+    if (document.hidden) { document.title = AWAY[0]; awayT = setInterval(() => (document.title = AWAY[++ai % AWAY.length]), 3000); }
+    else { document.title = realTitle; if (ai > 0) EX.say("Oh, you're back! I kept the line warm for you."); ai = 0; }
+  });
+
   // Dial intercepts: 411 and 61 (runs before the main dial handler)
   const dial = $("#dial");
   dial.addEventListener("submit", (e) => {

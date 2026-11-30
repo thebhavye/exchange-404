@@ -33,7 +33,7 @@ A plain-language "This page doesn't exist" box with a **Take me home** link sits
 
 ## Accessibility
 - **Keyboard:** every jack is a `<button>`, so Tab and Enter work throughout. After you answer, focus moves to the suggested line, and after you connect, it moves to the "Pick up the receiver" link. You can also dial a line number (1–4), and the number keys work the rotary dial.
-- **Screen readers:** operator speech is announced through a live region (`role="status"`).
+- **Screen readers:** Margery's full sentence is announced once through a hidden live region, so the typewriter effect isn't read letter by letter. The page language changes with the language picker.
 - **Reduced motion:** `prefers-reduced-motion` turns off the lamp blinking, the typewriter text and the cord animation.
 - **Small screens:** at 360px the board becomes a single column and the cords are hidden (the lamps still show the connection).
 - **Speed:** no frameworks, fonts, images or third-party requests. The whole site is under 30 KB.

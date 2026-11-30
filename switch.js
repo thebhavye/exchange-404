@@ -184,8 +184,10 @@
       speechSynthesis.speak(u);
     } catch (_) {}
   }
+  const opSr = document.getElementById("op-sr");
   function say(msg, queue) {
     speak(msg, { queue });
+    if (opSr) opSr.textContent = "Margery: " + msg;
     clearInterval(typer);
     if (reduce) { opText.textContent = msg; return; }
     let i = 0; opText.textContent = "";

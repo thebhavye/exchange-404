@@ -8,11 +8,13 @@
 <title>404 · Number not in service · Exchange 404</title>
 <meta name="description" content="This page doesn't exist. The switchboard operator will help you find your way.">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#120b07">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23ffb238'/%3E%3C/svg%3E">
 </head>
 <body>
 <a class="skip" href="#escape">Skip to the way home</a>
+<noscript><p style="background:#f1e6cc;color:#2b1d10;padding:.6rem 1rem;margin:0">The switchboard needs JavaScript, but you don't: this page doesn't exist. <a href="./">Go to the home page</a>.</p></noscript>
 <div class="wrap">
   <header class="topbar">
     <a class="brand" href="./">Bellwether Telephone Co. · <b>Exchange 404</b></a>
@@ -49,7 +51,18 @@
         <span data-i18n="escP">Nothing is broken on your side. The address</span>
         <code id="lost-path">this one</code>
         <span data-i18n="escP2">doesn't lead to a page on this site. It may have moved, or there may be a typo.</span></p>
-      <a class="btn primary" href="./" data-i18n="home">← Take me home</a>
+      <div class="esc-actions">
+        <a class="btn primary" href="./" data-i18n="home">← Take me home</a>
+        <button class="btn" type="button" id="go-back" hidden>↩ Go back</button>
+      </div>
+      <nav class="esc-links" aria-label="Pages that do exist">
+        <span>Pages that exist:</span> <a href="./">Home</a> · <a href="about/">About</a> · <a href="directory/">Directory</a> · <a href="operators-log/">Operator's log</a>
+      </nav>
+      <form class="esc-search" id="esc-search" role="search" autocomplete="off">
+        <label for="q">Search this site:</label>
+        <input id="q" name="q" placeholder="e.g. about, blog, contact">
+        <button class="btn" type="submit">Search</button>
+      </form>
     </section>
 
     <details class="quests" id="quests" open>
@@ -95,9 +108,10 @@
 
       <div class="console">
         <div>
-          <div class="operator" role="status" aria-live="polite">
+          <div class="operator">
             <span class="who" data-i18n="opName">OPERATOR · MS. MARGERY OKAFOR</span>
-            <span id="op-text">Exchange 404, how may I direct your call?</span>
+            <span id="op-text" aria-hidden="true">Exchange 404, how may I direct your call?</span>
+            <span id="op-sr" class="vh" role="status" aria-live="polite"></span>
             <div class="go" id="go"></div>
           </div>
           <form class="dial" id="dial" autocomplete="off">
