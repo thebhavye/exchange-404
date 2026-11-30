@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<base href="/exchange-404/">
+<title>Home · Exchange 404</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23ffb238'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="./">Bellwether Telephone Co. · <b>Exchange 404</b></a>
+    <nav aria-label="Lines">
+      <a href="./" aria-current="page">1 · Home</a>
+      <a href="about/" >2 · About</a>
+      <a href="directory/" >3 · Directory</a>
+      <a href="operators-log/" >4 · Operator's log</a>
+    </nav>
+  </header>
+  <main id="main">
+    <p class="eyebrow">A 404 page you'll actually want to get lost on</p>
+    <h1>Typed the wrong address? Margery will pick up.</h1>
+    <p class="lede">This little site has a secret: every page that <em>doesn't</em> exist rings an old 1970s telephone switchboard.
+      A strange caller is on the line, and Margery, the night operator, works out where you meant to go and plugs you through by hand.</p>
+
+    <div class="card">
+      <h2>Try it now: go somewhere that doesn't exist</h2>
+      <div class="bigtry">
+        <a class="btn primary" href="abuot">📞 Visit a broken page</a>
+        <span style="color:var(--muted)">(it goes to <code>/abuot</code>, a typo of “about”)</span>
+      </div>
+      <form class="typeit" id="typeit">
+        <label for="where">Or type any made-up address:</label>
+        <input id="where" placeholder="e.g. secret-cat-pictures" autocomplete="off">
+        <button class="btn" type="submit">Go get lost →</button>
+      </form>
+    </div>
+
+    <div class="how" aria-label="What happens on the broken page">
+      <div class="card"><span class="num">1</span><h3>Answer the call</h3><p>A weird caller is on the line: a ghost, a screaming dial-up modem, a very small goat… Turn your sound on.</p></div>
+      <div class="card"><span class="num">2</span><h3>Plug in a line</h3><p>Margery guesses the page you meant and lights it up. Click it, or press the mic and <em>say</em> where you want to go.</p></div>
+      <div class="card"><span class="num">3</span><h3>You're home</h3><p>Pick up the receiver and land on a real page. Hidden extra: dial <strong>404</strong> on the rotary dial.</p></div>
+    </div>
+
+    <p style="color:var(--muted);font-size:.85rem">For judges: every made-up address returns a real <strong>HTTP 404</strong>. Check DevTools → Network → Doc, or <code>curl -I</code>.</p>
+  </main>
+  <script>
+    document.getElementById("typeit").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var v = document.getElementById("where").value.trim().replace(/^[/]+/, "") || "nowhere-at-all";
+      location.href = new URL(encodeURI(v), document.baseURI).href;
+    });
+  </script>
+  <footer>Bellwether Telephone Co. is fictional. Built for the haX.baby 404 Hackathon. Try a page that doesn't exist, like <a href="this-line-is-dead">/this-line-is-dead</a>.</footer>
+</div>
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register(new URL("sw.js",document.baseURI)).catch(()=>{});}</script>
+</body>
+</html>

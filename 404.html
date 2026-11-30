@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- BASE: set to "/" when deploying at a domain root (Netlify/Cloudflare), "/exchange-404/" on GitHub Pages -->
+<base href="/exchange-404/">
+<title>404 · Number not in service · Exchange 404</title>
+<meta name="description" content="This page doesn't exist. The switchboard operator will help you find your way.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23ffb238'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#escape">Skip to the way home</a>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="./">Bellwether Telephone Co. · <b>Exchange 404</b></a>
+    <div class="controls">
+      <label class="vh" for="lang">Language</label>
+      <select id="lang" class="btn" aria-label="Language">
+        <option value="en">English</option>
+        <option value="hi">हिन्दी</option>
+        <option value="es">Español</option>
+      </select>
+      <button id="sound" class="btn" type="button" aria-pressed="false">🔇 Sound: off</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <p class="eyebrow"><span class="status">HTTP 404</span> &nbsp;Night shift · Exchange 404</p>
+    <h1 data-i18n="title">The number you have dialed is not in service.</h1>
+
+    <section class="hero-call" id="hero" aria-labelledby="hero-h">
+      <div class="hero-phone" aria-hidden="true">☎</div>
+      <div class="hero-text">
+        <p id="hero-h" class="hero-title">📞 Incoming call… it's for you.</p>
+        <p class="hero-sub">You took a wrong turn. Someone strange is on the line, and our operator Margery will patch you through to the page you meant. <strong>Turn your sound on.</strong></p>
+      </div>
+      <div class="hero-actions">
+        <button class="btn primary big" type="button" id="hero-answer">Answer the call</button>
+        <a class="hero-skip" href="./">No thanks, just take me home</a>
+      </div>
+    </section>
+
+    <!-- Plain-language escape. Works with JS off, with zero history, before any interaction. -->
+    <section id="escape" class="escape" aria-labelledby="esc-h">
+      <p><strong id="esc-h" data-i18n="escH">This page doesn't exist.</strong>
+        <span data-i18n="escP">Nothing is broken on your side. The address</span>
+        <code id="lost-path">this one</code>
+        <span data-i18n="escP2">doesn't lead to a page on this site. It may have moved, or there may be a typo.</span></p>
+      <a class="btn primary" href="./" data-i18n="home">← Take me home</a>
+    </section>
+
+    <details class="quests" id="quests" open>
+      <summary>🗺️ Things to find on this broken page · <b id="q-count">0/10</b></summary>
+      <ul id="q-list"></ul>
+    </details>
+
+    <section class="board" aria-labelledby="board-h">
+      <div class="board-head">
+        <h2 id="board-h" class="vh">Switchboard</h2>
+        <span>Position 7 · Night operator on duty</span>
+        <span id="clock" aria-hidden="true">--:--</span>
+      </div>
+
+      <ol class="steps" aria-label="How to get home">
+        <li class="now"><b>1</b> <span>Click the <strong>ringing call</strong> to answer</span></li>
+        <li><b>2</b> <span>Click a <strong>glowing line</strong> to plug it in</span></li>
+        <li><b>3</b> <span>Press <strong>Pick up the receiver</strong>. You're home!</span></li>
+      </ol>
+      <div class="board-grid" id="grid">
+        <svg class="cords" id="cords" aria-hidden="true"></svg>
+        <div>
+          <p class="col-title" data-i18n="incoming">Incoming call</p>
+          <button class="jack" id="caller" type="button" aria-pressed="false" aria-describedby="caller-desc">
+            <span class="hole" aria-hidden="true"></span>
+            <span class="lamp ring" id="caller-lamp" aria-hidden="true"></span>
+            <span class="label"><span><span aria-hidden="true">📞 </span><span data-i18n="answer">Answer the call</span></span><small id="caller-path">/</small></span>
+          </button>
+          <div class="caller-card" id="caller-desc">
+            <span class="cid">CALLER ID: <b id="caller-id" style="display:inline;font-family:inherit;font-size:inherit">Unknown</b></span>
+            <b data-i18n="ticket">Trouble ticket</b>
+            <span data-i18n="ticketP">A caller asked for</span> <code id="caller-code">/</code>.
+            <span data-i18n="ticketP2">There is no such line on this exchange.</span>
+            <p class="transcript" id="caller-transcript" hidden></p>
+          </div>
+        </div>
+
+        <div>
+          <p class="col-title" data-i18n="linesT">Lines in service (patch the call through)</p>
+          <div class="lines" id="lines" role="group" aria-label="Lines in service"></div>
+        </div>
+      </div>
+
+      <div class="console">
+        <div>
+          <div class="operator" role="status" aria-live="polite">
+            <span class="who" data-i18n="opName">OPERATOR · MS. MARGERY OKAFOR</span>
+            <span id="op-text">Exchange 404, how may I direct your call?</span>
+            <div class="go" id="go"></div>
+          </div>
+          <form class="dial" id="dial" autocomplete="off">
+            <label for="ext" data-i18n="dialL">Know the extension? Dial it:</label>
+            <input id="ext" name="ext" inputmode="numeric" maxlength="4" pattern="[0-9]*" aria-describedby="dial-hint">
+            <button class="btn" type="submit" data-i18n="dialB">Dial</button>
+            <button class="btn" type="button" id="clear-ext" aria-label="Clear extension">⌫</button>
+            <small id="dial-hint" class="vh">Lines are numbered 1 to 4. There may be other extensions.</small>
+          </form>
+          <div class="talk" aria-labelledby="talk-h">
+            <p id="talk-h" class="talk-title">💬 Talk to Margery</p>
+            <div class="talk-row">
+              <button class="btn mic" type="button" id="mic" aria-pressed="false">🎙️ Click, then speak</button>
+              <span id="mic-hint" class="mic-hint" role="status">Try saying “about”, “home”, “tell me a joke” or “secret”.</span>
+            </div>
+            <form class="talk-row" id="say-form" autocomplete="off">
+              <label for="say-input" class="vh">Type to Margery</label>
+              <input id="say-input" placeholder="…or type to her: about, home, joke, secret">
+              <button class="btn primary" type="submit">Send</button>
+            </form>
+          </div>
+        </div>
+        <div class="rotary-wrap">
+          <div class="rotary" id="rotary" role="group" aria-label="Rotary dial: click a number to dial it">
+            <div class="plate" id="plate" aria-hidden="true"></div>
+            <div class="stop" aria-hidden="true"></div>
+            <div class="hub" aria-hidden="true">EX<br><b>404</b></div>
+          </div>
+          <p class="rotary-cap">Bellwether Model 7 · try a number</p>
+        </div>
+      </div>
+
+      <div class="extras">
+        <button class="btn" type="button" id="hold" aria-pressed="false">☎ Put me on hold</button>
+        <button class="btn" type="button" id="eavesdrop">🎧 Listen in on line 9</button>
+      </div>
+      <div class="crossed" id="crossed" aria-live="polite" hidden>
+        <span class="who">CROSSED LINE · LINE 9 · YOU SHOULDN'T BE HEARING THIS</span>
+        <p id="crossed-text"></p>
+      </div>
+      <section class="secret" id="secret" hidden aria-labelledby="secret-h"></section>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer>
+    Bellwether Telephone Co. is fictional. This is a 404 page: the server returned HTTP 404 for this address on purpose.
+    · <a href="./">Home</a> · <a href="directory/">Directory</a>
+  </footer>
+</div>
+<script src="switch.js" defer></script>
+<script src="extras.js" defer></script>
+<script src="quests.js" defer></script>
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register(new URL("sw.js",document.baseURI)).catch(()=>{});}</script>
+</body>
+</html>
