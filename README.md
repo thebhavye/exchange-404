@@ -1,5 +1,9 @@
 # Exchange 404: the night operator's switchboard
 
+**Live:** https://thebhavye.github.io/exchange-404/ · **Try a broken link:** https://thebhavye.github.io/exchange-404/abuot · **60-second demo:** https://thebhavye.github.io/exchange-404/demo.webm
+
+![The Exchange 404 switchboard: a lost caller patched through to the About line](screenshot.png)
+
 **World:** Old Computer · **Event:** haX.baby 404 Hackathon
 
 A missing page shouldn't feel like a dead end. It should feel like a wrong number. Exchange 404 is a made-up 1970s telephone exchange. When you reach an address that doesn't exist, the server returns a real **HTTP 404** and puts your call on the switchboard:
